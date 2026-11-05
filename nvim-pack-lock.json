@@ -124,7 +124,7 @@
       "src": "https://github.com/folke/persistence.nvim"
     },
     "pi-send.nvim": {
-      "rev": "08375541b6340143914a6cea4b0ecabee9001cb1",
+      "rev": "536b2da7632e13dcf7593b0a4ba83a889579a093",
       "src": "https://github.com/SavingFrame/pi-send.nvim"
     },
     "plenary.nvim": {
