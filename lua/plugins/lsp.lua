@@ -12,9 +12,16 @@ require('mason-lspconfig').setup({
     'biome',
   },
   automatic_enable = {
-    exclude = { 'rust_analyzer' },
+    exclude = { 'rust_analyzer', 'qmlls' },
   },
 })
+
+-- Use the language server from the same Qt installation as the QML modules.
+vim.lsp.config('qmlls', {
+  cmd = { '/usr/lib/qt6/bin/qmlls' },
+})
+vim.lsp.enable('qmlls')
+
 require('lazydev').setup({
   library = {
     -- See the configuration section for more details
@@ -158,3 +165,4 @@ vim.lsp.config('gopls', {
 vim.lsp.config('ty', {
   root_markers = { 'uv.lock' },
 })
+vim.lsp.enable('nushell')

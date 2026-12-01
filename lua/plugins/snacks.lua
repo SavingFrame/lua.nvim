@@ -9,9 +9,10 @@ require('snacks').setup({
     enabled = true,
     config = {
       os = {
-        edit = [[nvim --server "$NVIM" --remote-send "q"; nvim --server "$NVIM" --remote {{filename}}]],
-        editAtLine = [[nvim --server "$NVIM" --remote-send "q"; nvim --server "$NVIM" --remote {{filename}}; nvim --server "$NVIM" --remote-send ":{{line}}<CR>"]],
-        editInTerminal = false,
+        editPreset = 'nvim-remote',
+        -- Use the Nushell preset's flow, but open in the current window, not a new tab.
+        edit = [[if ($env.NVIM? | is-empty) { nvim -- {{filename}} } else { nvim --server $env.NVIM --remote-send "q"; nvim --server $env.NVIM --remote {{filename}} }]],
+        editAtLine = [[if ($env.NVIM? | is-empty) { nvim +{{line}} -- {{filename}} } else { nvim --server $env.NVIM --remote-send "q"; nvim --server $env.NVIM --remote {{filename}}; nvim --server $env.NVIM --remote-send ":{{line}}<CR>" }]],
       },
     },
   },

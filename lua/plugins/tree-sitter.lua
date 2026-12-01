@@ -29,6 +29,8 @@ local languages = {
   'yaml',
   'svelte',
   'ron',
+  'nu',
+  'qmljs',
 }
 -- replicate `ensure_installed`, runs asynchronously, skips existing languages
 require('nvim-treesitter').install(languages)
@@ -55,8 +57,8 @@ vim.api.nvim_create_autocmd('FileType', {
     -- replicate `highlight = { enable = true }`
     vim.treesitter.start(buf, language)
 
-    -- replicate `indent = { enable = true }`
-    if language ~= 'python' then
+    -- Keep the existing indenters for Python and QML (qmljs has no indent queries).
+    if language ~= 'python' and language ~= 'qmljs' then
       vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
     end
   end,
@@ -76,7 +78,7 @@ require('nvim-treesitter-textobjects').setup({
     -- mapping query_strings to modes.
     selection_modes = {
       ['@parameter.outer'] = 'v', -- charwise
-      ['@function.outer'] = 'V', -- linewise
+      ['@function.outer'] = 'V',  -- linewise
       -- ['@class.outer'] = '<c-v>', -- blockwise
     },
     -- If you set this to `true` (default is `false`) then any textobject is
